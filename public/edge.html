@@ -58,6 +58,11 @@
   .tally span{font-size:clamp(13px,2.2vh,20px);color:oklch(0.64 0.015 265);letter-spacing:1px}
 
   .rail .spacer{flex:1}
+  .tabs{display:flex;flex-direction:column;gap:1.2vh}
+  .tab{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:clamp(17px,3vh,28px);padding:1.8vh 1vw;border-radius:14px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;color:oklch(0.8 0.012 265);background:oklch(0.215 0.014 265);border:1px solid oklch(0.3 0.013 265)}
+  .tab:active{background:oklch(0.26 0.015 265)}
+  .tab.sel{background:color-mix(in oklab,var(--accent) 15%,oklch(0.22 0.014 265));border-color:var(--accent);color:var(--accent)}
+  .tab small{font-family:"JetBrains Mono",monospace;font-size:clamp(12px,2vh,19px);opacity:.75}
   .clear{
     font-family:'Space Grotesk',sans-serif;font-weight:600;
     font-size:clamp(17px,3vh,28px);color:oklch(0.9 0.01 265);
@@ -119,6 +124,7 @@
         <div class="sub">EDGE PANEL</div>
       </div>
     </div>
+    <div class="tabs" id="tabs"></div>
     <div id="status" class="status"><span class="dot"></span><span id="statusLabel">IDLE</span></div>
     <div class="tally"><b id="activeCount">0</b><span>ACTIVE</span></div>
     <div class="spacer"></div>
@@ -133,6 +139,25 @@
   const connEl = document.getElementById('conn');
   let challenges = [];
   let ws;
+  const GAMES = [['fortnite', 'Fortnite'], ['gta', 'GTA VI']];
+  let game = 'fortnite';
+  try { game = localStorage.getItem('cd-game') || 'fortnite'; } catch (e) {}
+  const gameOf = c => c.game || 'fortnite';
+  function setGame(g) { game = g; try { localStorage.setItem('cd-game', g); } catch (e) {} render(); }
+  function renderTabs() {
+    const tabsEl = document.getElementById('tabs');
+    tabsEl.innerHTML = '';
+    for (const [key, label] of GAMES) {
+      const b = document.createElement('button');
+      b.className = 'tab' + (key === game ? ' sel' : '');
+      b.textContent = label;
+      const n = document.createElement('small');
+      n.textContent = challenges.filter(c => gameOf(c) === key).length;
+      b.appendChild(n);
+      b.addEventListener('click', () => setGame(key));
+      tabsEl.appendChild(b);
+    }
+  }
 
   function render() {
     const active = challenges.filter(c => c.active).length;
@@ -141,12 +166,14 @@
     status.classList.toggle('on', active > 0);
     document.getElementById('statusLabel').textContent = active > 0 ? 'LIVE' : 'IDLE';
 
+    renderTabs();
+    const shown = challenges.filter(c => gameOf(c) === game);
     // Keep tiles roughly square-ish: pick a column count that fits the list.
-    const cols = challenges.length > 15 ? 6 : challenges.length > 10 ? 5 : 4;
+    const cols = shown.length > 15 ? 6 : shown.length > 10 ? 5 : 4;
     gridEl.style.gridTemplateColumns = 'repeat(' + cols + ',minmax(0,1fr))';
 
     gridEl.innerHTML = '';
-    for (const c of challenges) {
+    for (const c of shown) {
       const tile = document.createElement('div');
       tile.className = 'tile' + (c.active ? ' active' : '');
       tile.innerHTML = '<span class="tag"></span><span class="title"></span><span class="state"></span>';

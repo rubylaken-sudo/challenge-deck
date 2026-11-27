@@ -46,6 +46,10 @@ let challenges = [
   { id: 16, tag: 'CHAT',  title: "Don't Say DAMN",   sub: 'Say the word and the challenge is failed', active: false },
 ];
 
+// Every challenge belongs to a game: 'fortnite' (default) or 'gta'.
+// To add a GTA VI challenge, add { ..., game: 'gta' } to the list above.
+challenges = challenges.map(c => ({ game: 'fortnite', ...c }));
+
 // Keep every panel (control, edge, overlay) in alphabetical order by title.
 challenges.sort((a, b) => a.title.localeCompare(b.title, undefined, { numeric: true }));
 
