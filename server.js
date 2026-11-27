@@ -44,6 +44,16 @@ let challenges = [
   { id: 14, tag: 'WILD',  title: 'Custom Challenge',   sub: 'Chat invents the rule — anything goes', active: false },
   { id: 15, tag: 'DUEL',  title: '1v1 Round Against Framekeeper', sub: 'Take on Framekeeper in a 1v1 round', active: false },
   { id: 16, tag: 'CHAT',  title: "Don't Say DAMN",   sub: 'Say the word and the challenge is failed', active: false },
+  // ---- GTA VI challenges ----
+  { id: 17, game: 'gta', tag: 'RISK',  title: 'Drop Robbed Cash',  sub: 'Drop all the cash you just robbed', active: false },
+  { id: 18, game: 'gta', tag: 'RISK',  title: 'Lose Stash',        sub: 'Give up your stash on purpose', active: false },
+  { id: 19, game: 'gta', tag: 'MISSION', title: 'Pick the Next Mission', sub: 'Chat picks my next mission as a challenge', active: false },
+  { id: 20, game: 'gta', tag: 'STYLE', title: 'Pick My Next Vehicle Type', sub: 'Chat picks the vehicle type I drive next', active: false },
+  { id: 21, game: 'gta', tag: 'STYLE', title: 'Pick My Hairstyle', sub: 'Chat picks my hairstyle', active: false },
+  { id: 22, game: 'gta', tag: 'WANTED', title: 'Get 5 Stars and Escape', sub: 'Reach a 5 star wanted level, then get away', active: false },
+  { id: 23, game: 'gta', tag: 'HEIST', title: 'Rob a Bank / Jewelry Store', sub: 'Pull off a bank or jewelry store robbery', active: false },
+  { id: 24, game: 'gta', tag: 'HEIST', title: 'Steal That Car', sub: 'Steal the car chat points out', active: false },
+  { id: 25, game: 'gta', tag: 'CASH',  title: 'Make XXX Cash in 30 Minutes', sub: 'Earn the target amount in under 30 minutes', active: false },
 ];
 
 // Every challenge belongs to a game: 'fortnite' (default) or 'gta'.
