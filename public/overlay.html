@@ -85,6 +85,7 @@
     for (const c of active) {
       const el = document.createElement('div');
       el.className = 'item';
+      if (c.game === 'gta' && !accent) el.style.setProperty('--accent', '#FF8FF0');
       el.innerHTML = '<div class="bar"></div><div class="meta">' +
         (showTags ? '<span class="tag"></span>' : '') +
         '<span class="title"></span></div>';

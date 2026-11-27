@@ -85,11 +85,13 @@
   let challenges = [];
   let ws;
   const GAMES = [['fortnite', 'Fortnite'], ['gta', 'GTA VI']];
+  const THEME = { gta: '#FF8FF0' };  // accent colour per game (Fortnite keeps the default green)
   let game = 'fortnite';
   try { game = localStorage.getItem('cd-game') || 'fortnite'; } catch (e) {}
   const gameOf = c => c.game || 'fortnite';
   function setGame(g) { game = g; try { localStorage.setItem('cd-game', g); } catch (e) {} render(); }
   function renderTabs() {
+    document.documentElement.style.setProperty('--accent', THEME[game] || '');
     const tabsEl = document.getElementById('tabs');
     tabsEl.innerHTML = '';
     for (const [key, label] of GAMES) {
